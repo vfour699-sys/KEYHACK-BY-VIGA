@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎰Lotusdewa Engine System by viga</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at center, #2d0051, #040011);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* BACKGROUND MATRIX + GLOW */
+        #matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.18;
+        }
+
+        .glow-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(180, 0, 255, 0.15) 0px,
+                rgba(180, 0, 255, 0.15) 2px,
+                transparent 3px,
+                transparent 6px
+            );
+            animation: glowmove 6s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes glowmove {
+            from { transform: translateY(0); }
+            to { transform: translateY(30px); }
+        }
+
+        .container {
+            width: 460px;
+            padding: 22px;
+            background: rgba(50, 0, 80, 0.55);
+            border: 2px solid #c400ff;
+            border-radius: 15px;
+            box-shadow: 0 0 25px #c400ff;
+            backdrop-filter: blur(10px);
+            animation: pulsebox 3s infinite alternate;
+        }
+
+        @keyframes pulsebox {
+            from { box-shadow: 0 0 15px #b300ff; }
+            to { box-shadow: 0 0 35px #ff00ff; }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #ffb3ff;
+            text-shadow: 0 0 12px #ff00ff;
+        }
+
+        label {
+            font-size: 14px;
+            color: #f5d4ff;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: none;
+            background: #31004f;
+            color: #fff;
+            box-shadow: inset 0 0 10px #c400ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #d200ff, #ff00b7);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 18px #ff00ff;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: scale(1.07);
+            box-shadow: 0 0 28px #ff4dff;
+        }
+
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(15, 0, 26, 0.7);
+            border: 1px solid #c400ff;
+            border-radius: 10px;
+            box-shadow: 0 0 18px #9000ff;
+            min-height: 80px;
+            line-height: 1.4em;
+        }
+
+        /* SYSTEM TYPE EFFECT */
+        .typing {
+            border-right: 2px solid #ff00ff;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3s steps(30), blink .7s infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to   { width: 100% }
+        }
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="matrix-bg"></canvas>
+<div class="glow-lines"></div>
+
+    <div class="container">
+        <h2>Lotusdewa KeyHack BY VIGA</h2>
+
+        <label>User ID:</label>
+        <input type="text" id="userid" placeholder="Masukkan ID Player..." />
+
+        <label>Pilih Winrate:</label>
+        <select id="winrate">
+            <option value="20">20%</option>
+            <option value="35">35%</option>
+            <option value="50">50% (JP 500rb+)</option>
+            <option value="65">65% (JP 1jt+)</option>
+            <option value="80">80% (JP 5jt+)</option>
+            <option value="95">95% (MAXWIN 10jt+)</option>
+        </select>
+
+        <label>Mode Fitur:</label>
+        <select id="fitur">
+            <option value="autowin">Auto-Win Engine</option>
+            <option value="rtp">RTP Stabilizer</option>
+            <option value="scatter">Scatter Beruntun PG</option>
+            <option value="jackpot">PRAGMATIC X100 - X1000</option>
+            <option value="hacker">Maxwin All game </option>
+        </select>
+
+        <button onclick="applySettings()">AKTIFKAN KEYHACK</button>
+
+        <div class="output" id="output">
+            <b>Status:</b><br /> Sistem standby...
+        </div>
+    </div>
+
+<script>
+// MATRIX RAIN EFFECT
+const canvas = document.getElementById('matrix-bg');
+const ctx = canvas.getContext('2d');
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789▌█▓▒░";
+const drops = Array(Math.floor(canvas.width / 14)).fill(1);
+
+function drawMatrix() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#b300ff";
+    ctx.font = "14px monospace";
+
+    drops.forEach((y, i) => {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * 14, y * 18);
+        drops[i] = y * 18 > canvas.height && Math.random() > 0.95 ? 0 : y + 1;
+    });
+}
+setInterval(drawMatrix, 40);
+
+
+// KEYHACK ENGINE
+function applySettings() {
+    let id = document.getElementById("userid").value;
+    let wr = document.getElementById("winrate").value;
+    let fitur = document.getElementById("fitur").value;
+
+    if (id.trim() === "") {
+        document.getElementById("output").innerHTML =
+            `<b>Status:</b><br> ❌ Masukkan ID terlebih dahulu!`;
+        return;
+    }
+
+    let fiturNama = {
+        autowin: "Auto-Win Booster",
+        rtp: "RTP Stabilizer Engine",
+        scatter: "Scatter Trigger Pulse",
+        jackpot: "Jackpot Sync Pattern",
+        hacker: "KeyHack Root Engine"
+    };
+
+    document.getElementById("output").innerHTML = `
+        <b>Status Sistem:</b><br>
+        🎰 ID Target: <b>${id}</b><br>
+        🎰 Winrate Diprogram: <b>${wr}%</b><br>
+        🎰 Engine Aktif: <b>${fiturNama[fitur]}</b><br><br>
+        <span class='typing'>⚙ Menjalankan KeyHack sequence...</span>`;
+}
+</script>
+
+</body>
+</html>
